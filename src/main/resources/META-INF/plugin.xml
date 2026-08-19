@@ -1,0 +1,35 @@
+<idea-plugin>
+    <id>org.jborca.accessibility</id>
+    <name>JB Orca Accessibility Bridge</name>
+    <vendor>JB Orca Accessibility Project</vendor>
+
+    <description><![CDATA[
+        Accessibility enhancement for IntelliJ Platform based IDEs on Linux.
+        Designed to cooperate with Orca through the Java ATK Wrapper / AT-SPI stack.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <applicationListeners>
+        <listener topic="com.intellij.openapi.actionSystem.ex.AnActionListener"
+                  class="org.jborca.accessibility.announce.ActionAccessibilityListener"
+                  os="linux"/>
+    </applicationListeners>
+
+    <projectListeners>
+        <listener topic="com.intellij.codeInsight.lookup.LookupManagerListener"
+                  class="org.jborca.accessibility.completion.CompletionAccessibility"/>
+    </projectListeners>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <projectService serviceImplementation="org.jborca.accessibility.core.AccessibilityProjectService"/>
+        <applicationService serviceImplementation="org.jborca.accessibility.core.AccessibilityApplicationService"/>
+    </extensions>
+
+    <actions>
+        <action id="JBOrca.TestAnnouncement"
+                class="org.jborca.accessibility.announce.TestAnnouncementAction"
+                text="JB Orca: Test announcement"
+                description="Tests the accessibility announcement pipeline"/>
+    </actions>
+</idea-plugin>
